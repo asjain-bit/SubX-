@@ -1,0 +1,273 @@
+/* PDF cell button */
+.pdf-cell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.pdf-cell-btn:hover {
+  background: #F3F4F6;
+}
+
+.pdf-icon-table {
+  color: #E94C17;
+  flex-shrink: 0;
+}
+
+.pdf-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* Status pills overrides */
+.status-pill.invoice-pending {
+  background: #F3F4F6;
+  color: #6B7280;
+  border-color: #E5E7EB;
+}
+
+/* Actions dropdown */
+.actions-menu-trigger {
+  position: relative;
+  display: inline-block;
+}
+
+.actions-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  min-width: 170px;
+  padding: 0.375rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.actions-dropdown button {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+  color: #374151;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.actions-dropdown button:hover {
+  background: #F3F4F6;
+}
+
+.actions-dropdown button.text-orange {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.icon-btn-ghost {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  padding: 0.375rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon-btn-ghost:hover {
+  background: #F3F4F6;
+  color: #4B5563;
+}
+
+/* Invoice Preview Modal */
+.invoice-preview-modal {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 580px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideUp 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.invoice-preview-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #F3F4F6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.invoice-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.invoice-preview-title h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.invoice-preview-title p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #6B7280;
+}
+
+.invoice-preview-body {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.invoice-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: #F9FAFB;
+  border: 2px dashed #E5E7EB;
+  border-radius: 12px;
+}
+
+.invoice-preview-placeholder p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.invoice-preview-placeholder span {
+  font-size: 0.8125rem;
+  color: #9CA3AF;
+  margin-bottom: 1rem;
+}
+
+.invoice-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.invoice-meta-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.invoice-meta-grid label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9CA3AF;
+}
+
+.invoice-meta-grid strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.invoice-preview-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #F3F4F6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Re-share Modal */
+.reshare-modal {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideUp 0.25s ease;
+}
+
+.reshare-modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reshare-invoice-ref {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #6B7280;
+  background: #F9FAFB;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  margin: 0;
+}
+
+.required-star {
+  color: #DC2626;
+  margin-left: 2px;
+}
+
+.reshare-modal-body textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  color: #111827;
+  transition: border-color 0.2s;
+}
+
+.reshare-modal-body textarea:focus {
+  border-color: var(--primary-color);
+}
+
+.reshare-modal-body textarea.error {
+  border-color: #DC2626;
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  color: #DC2626;
+  font-weight: 500;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.invoices-page .table-wrapper {
+  overflow: visible !important;
+}

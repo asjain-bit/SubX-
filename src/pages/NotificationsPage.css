@@ -1,0 +1,88 @@
+.notifications-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.notification-item:hover {
+  border-color: #D1D5DB;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.notification-item.unread {
+  background: #F9FAFB;
+  border-left: 4px solid var(--primary-color);
+}
+
+.notification-item.unread .notif-title {
+  font-weight: 700;
+}
+
+.notif-icon-wrapper {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: #F3F4F6;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-content {
+  flex: 1;
+}
+
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.375rem;
+}
+
+.notif-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.notif-time {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+}
+
+.notif-message {
+  font-size: 0.8125rem;
+  color: #4B5563;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.notif-action {
+  color: #D1D5DB;
+  align-self: center;
+}
+
+.icon-blue { color: #2563EB; }
+.icon-red { color: #DC2626; }
+.icon-orange { color: #EA580C; }
+.icon-purple { color: #9333EA; }
+.icon-green { color: #16A34A; }
+
+.notification-item.high {
+  border-left-color: #DC2626;
+}

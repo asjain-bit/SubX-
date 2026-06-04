@@ -1,0 +1,40 @@
+.summary-list-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.summary-tool {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.summary-timeline {
+  font-size: 0.6875rem;
+  color: #9CA3AF;
+}
+
+.summary-cost {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1F2937;
+  white-space: nowrap;
+}

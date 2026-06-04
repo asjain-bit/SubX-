@@ -1,0 +1,68 @@
+.spend-range-selector {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.range-btn {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #F9FAFB;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.range-btn:hover {
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+  color: #374151;
+}
+
+.range-btn.active {
+  background: var(--primary-color, #E94C17);
+  border-color: var(--primary-color, #E94C17);
+  color: #FFFFFF;
+}
+
+.spend-chart {
+  width: 100%;
+  height: 100px;
+  position: relative;
+}
+
+.trend-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.spend-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+.spend-label-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.spend-month {
+  font-size: 0.6875rem;
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+.spend-value {
+  font-size: 0.75rem;
+  color: #374151;
+  font-weight: 600;
+}
