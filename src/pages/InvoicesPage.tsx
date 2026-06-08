@@ -1,29 +1,13 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Search, Filter, MoreVertical, FileText, X, Send, Eye, Download, Check, RefreshCcw, UploadCloud } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { UploadInvoiceModal } from '../components/UploadInvoiceModal';
+import { mockInvoices } from '../data/mockInvoices';
+import type { Invoice, InvoiceStatus } from '../data/mockInvoices';
 import './InvoicesPage.css';
 import './BUMemberDashboard.css';
 
-type InvoiceStatus = 'Uploaded' | 'Validated' | 'Pending' | 'Invoice Pending';
 
-interface Invoice {
-  id: string;
-  reqId: string;
-  toolName: string;
-  duration: string;
-  amount: number;
-  status: InvoiceStatus;
-  startDate: string;
-  endDate: string;
-}
-
-const mockInvoices: Invoice[] = [
-  { id: 'INV-001', reqId: 'SUB-REQ-0001', toolName: 'Figma Organization', duration: '12 Months', amount: 360, status: 'Uploaded', startDate: '2024-04-21', endDate: '2025-04-20' },
-  { id: 'INV-002', reqId: 'SUB-REQ-0002', toolName: 'GitHub Copilot', duration: '1 Month', amount: 975, status: 'Validated', startDate: '2024-04-01', endDate: '2024-04-30' },
-  { id: 'INV-003', reqId: 'SUB-REQ-0003', toolName: 'Slack Enterprise', duration: '12 Months', amount: 1200, status: 'Pending', startDate: '2024-05-01', endDate: '2025-04-30' },
-  { id: 'INV-004', reqId: 'SUB-REQ-0004', toolName: 'AWS SageMaker', duration: 'Usage Based', amount: 2250, status: 'Invoice Pending', startDate: '2024-04-01', endDate: '2024-04-30' },
-  { id: 'INV-005', reqId: 'SUB-REQ-0005', toolName: 'Miro Business', duration: '12 Months', amount: 240, status: 'Uploaded', startDate: '2024-03-15', endDate: '2025-03-14' },
-];
 
 const statusPillClass = (status: InvoiceStatus) => {
   switch (status) {
@@ -38,11 +22,6 @@ const statusPillClass = (status: InvoiceStatus) => {
 export const InvoicesPage: React.FC = () => {
   const { user } = useAuth();
   const [showUploadModal, setShowUploadModal] = useState(false);
-  const [uploadData, setUploadData] = useState({ toolName: '', billingMonth: '', amount: '' });
-  const [uploadFile, setUploadFile] = useState<File | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [uploadSubmitted, setUploadSubmitted] = useState(false);
-  const uploadFileRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState(() => {
     const persisted = localStorage.getItem('subx_user');
@@ -89,12 +68,10 @@ export const InvoicesPage: React.FC = () => {
       {/* Invoice Page Title Row */}
       <div className="section-header-row" style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#111827' }}>Invoices</h3>
-        {user?.role === 'BU Member' && (
-          <button className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}
-            onClick={() => setShowUploadModal(true)}>
-            + Upload Invoice
-          </button>
-        )}
+        <button className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}
+          onClick={() => setShowUploadModal(true)}>
+          <UploadCloud size={16} /> Upload Invoice
+        </button>
       </div>
 
       {/* Toolbar: hide filters for BU Member */}
@@ -105,8 +82,7 @@ export const InvoicesPage: React.FC = () => {
               {[
                 { label: 'All', value: 'All' },
                 { label: 'Uploaded', value: 'Uploaded' },
-                { label: 'Validated', value: 'Validated' },
-                { label: 'Pending', value: 'Pending' }
+                { label: 'Validated', value: 'Validated' }
               ].map(chip => (
                 <button key={chip.value} className={`filter-chip ${statusFilter === chip.value ? 'active' : ''}`} onClick={() => setStatusFilter(chip.value)}>{chip.label}</button>
               ))}
@@ -164,37 +140,27 @@ export const InvoicesPage: React.FC = () => {
                 <td>{inv.startDate}</td>
                 <td>{inv.endDate}</td>
                 <td className="text-right">
-                  {user?.role === 'BU Member' ? (
-                    <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                      <button className="icon-btn-ghost" onClick={() => setPreviewInvoice(inv)} title="View Invoice" style={{ color: '#6B7280' }}>
-                        <Eye size={18} />
-                      </button>
-                      <button className="icon-btn-ghost" onClick={() => alert('Downloading invoice...')} title="Download Invoice" style={{ color: '#6B7280' }}>
-                        <Download size={18} />
-                      </button>
-                    </div>
-                  ) : user?.role === 'BU Lead' || user?.role === 'Finance Lead' ? (
-                    <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                      <button className="icon-btn-ghost" onClick={() => setPreviewInvoice(inv)} title="View Invoice" style={{ color: '#6B7280' }}><Eye size={18} /></button>
-                      <button className="icon-btn-ghost" onClick={() => alert('Downloading invoice...')} title="Download Invoice" style={{ color: '#6B7280' }}><Download size={18} /></button>
-                    </div>
-                  ) : (
-                    <div className="actions-menu-trigger">
-                      <button className="icon-btn-ghost" onClick={() => setOpenMenuId(openMenuId === inv.id ? null : inv.id)}><MoreVertical size={16} /></button>
-                      {openMenuId === inv.id && (
-                        <div className="actions-dropdown">
-                          <button onClick={() => { setPreviewInvoice(inv); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Eye size={14} /> View Invoice</button>
-                          <button onClick={() => setOpenMenuId(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Download size={14} /> Download Invoice</button>
-                          {user?.role === 'Subscription Manager' && (
-                            <>
-                              <button onClick={() => setOpenMenuId(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Check size={14} /> Approve Invoice</button>
+                  <div className="actions-menu-trigger">
+                    <button className="icon-btn-ghost" onClick={() => setOpenMenuId(openMenuId === inv.id ? null : inv.id)}><MoreVertical size={16} /></button>
+                    {openMenuId === inv.id && (
+                      <div className="actions-dropdown">
+                        <button onClick={() => { setPreviewInvoice(inv); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Eye size={14} /> View Invoice</button>
+                        <button onClick={() => setOpenMenuId(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Download size={14} /> Download Invoice</button>
+                        {user?.role === 'Subscription Manager' && (
+                          <>
+                            {inv.status !== 'Validated' && (
+                              <button onClick={() => setOpenMenuId(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><Check size={14} /> Validate Invoice</button>
+                            )}
+                            {inv.status === 'Validated' ? (
+                              <button className="text-orange" onClick={() => { setReshareInvoice(inv); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><RefreshCcw size={14} /> Revoke Validated Invoice</button>
+                            ) : (
                               <button className="text-orange" onClick={() => { setReshareInvoice(inv); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}><RefreshCcw size={14} /> Request Re-share</button>
-                            </>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -298,84 +264,8 @@ export const InvoicesPage: React.FC = () => {
         </div>
       )}
 
-      {/* Upload Invoice Modal (BU Member) */}
-      {showUploadModal && (
-        <div className="modal-overlay" onClick={() => { setShowUploadModal(false); setUploadSubmitted(false); setUploadData({ toolName: '', billingMonth: '', amount: '' }); setUploadFile(null); }}>
-          <div className="bu-fullform-modal" onClick={e => e.stopPropagation()}>
-            <div className="bu-modal-header">
-              <div>
-                <h3>Upload Monthly Invoice</h3>
-                <span className="bu-modal-id">Once your subscription is active, upload the corresponding invoice every month</span>
-              </div>
-              <button className="close-btn" onClick={() => { setShowUploadModal(false); setUploadSubmitted(false); }}><X size={20} /></button>
-            </div>
-            <div className="bu-fullform-body">
-              {uploadSubmitted ? (
-                <div className="bu-form-success">
-                  <div className="success-icon">✓</div>
-                  <h3>Invoice Uploaded Successfully!</h3>
-                  <p>Your invoice for <strong>{uploadData.toolName}</strong> has been uploaded and is pending validation.</p>
-                  <button className="btn-primary" onClick={() => { setShowUploadModal(false); setUploadSubmitted(false); setUploadData({ toolName: '', billingMonth: '', amount: '' }); setUploadFile(null); }}>Done</button>
-                </div>
-              ) : (
-                <form onSubmit={e => { e.preventDefault(); if (!uploadFile) { alert('Please upload an invoice file.'); return; } setUploadSubmitted(true); }} className="subscription-request-form">
-                  <div className="form-section-card">
-                    <h3>Invoice Details</h3>
-                    <div className="form-group-rf">
-                      <label>Subscription Tool Name <span className="required">*</span></label>
-                      <input type="text" required placeholder="e.g. GitHub Copilot, Figma" value={uploadData.toolName} onChange={e => setUploadData(p => ({ ...p, toolName: e.target.value }))} />
-                    </div>
-                    <div className="form-row-rf">
-                      <div className="form-group-rf">
-                        <label>Billing Month <span className="required">*</span></label>
-                        <select required value={uploadData.billingMonth} onChange={e => setUploadData(p => ({ ...p, billingMonth: e.target.value }))}>
-                          <option value="" disabled>Select billing month</option>
-                          {['January','February','March','April','May','June','July','August','September','October','November','December'].map(m => <option key={m} value={m}>{m}</option>)}
-                        </select>
-                      </div>
-                      <div className="form-group-rf">
-                        <label>Invoice Amount (USD) <span className="required">*</span></label>
-                        <input type="number" required min="0" step="0.01" placeholder="0.00" value={uploadData.amount} onChange={e => setUploadData(p => ({ ...p, amount: e.target.value }))} />
-                      </div>
-                    </div>
-                    <div className="form-group-rf" style={{ marginTop: '0.5rem' }}>
-                      <label>Upload Invoice File <span className="required">*</span></label>
-                      <p className="field-desc">Accepted formats: PDF, PNG, JPG (max 10MB)</p>
-                      {!uploadFile ? (
-                        <div className={`upload-dropzone ${isDragging ? 'dragging' : ''}`}
-                          onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
-                          onDragLeave={e => { e.preventDefault(); setIsDragging(false); }}
-                          onDrop={e => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.[0]) setUploadFile(e.dataTransfer.files[0]); }}
-                          onClick={() => uploadFileRef.current?.click()}>
-                          <UploadCloud size={32} className="upload-icon" />
-                          <p><strong>Click to upload</strong> or drag and drop</p>
-                          <span>PDF, PNG, JPG (max 10MB)</span>
-                          <input type="file" ref={uploadFileRef} onChange={e => { if (e.target.files?.[0]) setUploadFile(e.target.files[0]); }} accept=".pdf,.png,.jpg,.jpeg" hidden />
-                        </div>
-                      ) : (
-                        <div className="selected-file-card">
-                          <div className="file-info">
-                            <FileText size={24} className="file-type-icon" />
-                            <div>
-                              <p className="file-name">{uploadFile.name}</p>
-                              <span className="file-size">{(uploadFile.size / 1024 / 1024).toFixed(2)} MB</span>
-                            </div>
-                          </div>
-                          <button type="button" className="remove-file-btn" onClick={() => setUploadFile(null)} title="Remove file"><X size={18} /></button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="bu-form-footer" style={{ padding: '1rem 0 0' }}>
-                    <button type="button" className="btn-secondary" onClick={() => setShowUploadModal(false)}>Cancel</button>
-                    <button type="submit" className="btn-primary">Submit Invoice</button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Upload Invoice Modal (shared component) */}
+      {showUploadModal && <UploadInvoiceModal onClose={() => setShowUploadModal(false)} />}
     </div>
   );
 };

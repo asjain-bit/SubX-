@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Filter, Download } from 'lucide-react';
+import { Search, Filter, Download, MoreVertical, Eye, ClipboardList } from 'lucide-react';
 import { mockSubscriptions } from '../data/mockSubscriptions';
 import type { Subscription } from '../data/mockSubscriptions';
 /* SUBX COMMENTED MODULES: Renewals imports
@@ -11,6 +11,8 @@ import { RenewalDetailModal } from '../components/RenewalDetailModal';
 */
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { InvoiceDetailsModal } from '../components/InvoiceDetailsModal';
+import { ReqInvoicesModal } from '../components/ReqInvoicesModal';
 import './SubscriptionsPage.css';
 
 type TabType = 'subscriptions' | 'renewals';
@@ -24,10 +26,9 @@ export const SubscriptionsPage: React.FC = () => {
   
   // Local state for subscriptions to handle termination action
   const [subscriptions, setSubscriptions] = useState<Subscription[]>(mockSubscriptions);
-  /* SUBX COMMENTED MODULES: Renewals state
-  const [renewals, setRenewals] = useState<Renewal[]>(mockRenewals);
-  const [selectedRenewal, setSelectedRenewal] = useState<Renewal | null>(null);
-  */
+  const [selectedSubForDetails, setSelectedSubForDetails] = useState<Subscription | null>(null);
+  const [viewInvoicesForSub, setViewInvoicesForSub] = useState<Subscription | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   const handleTerminateSubscription = (id: string) => {
     setSubscriptions(prev => prev.map(sub => sub.id === id ? { ...sub, status: 'Terminated' } as Subscription : sub));
@@ -188,6 +189,7 @@ export const SubscriptionsPage: React.FC = () => {
               <table className="data-table">
                 <thead>
                   <tr>
+                    <th>Req. ID</th>
                     <th>Tool Name</th>
                     <th>Owner Name</th>
                     <th>Start Date</th>
@@ -195,12 +197,13 @@ export const SubscriptionsPage: React.FC = () => {
                     <th>Cost (Year)</th>
                     <th>Billing</th>
                     <th>Status</th>
-                    {user?.role === 'Subscription Manager' && <th>Actions</th>}
+                    <th className="text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredSubscriptions.map(sub => (
                     <tr key={sub.id}>
+                      <td className="cell-id">{sub.reqId || '—'}</td>
                       <td className="cell-tool">{sub.toolName}</td>
                       <td>
                         {user?.role === 'BU Member' ? (
@@ -221,18 +224,30 @@ export const SubscriptionsPage: React.FC = () => {
                           {sub.status === 'Closed' ? 'Terminated' : sub.status}
                         </span>
                       </td>
-                      {user?.role === 'Subscription Manager' && (
-                        <td>
-                          {sub.status === 'Expired' && (
-                            <button 
+                      <td className="text-right">
+                        <div className="actions-menu-trigger">
+                          {user?.role === 'Subscription Manager' && sub.status === 'Expired' && (
+                            <button
                               className="btn-primary btn-xs"
+                              style={{ marginRight: '0.5rem' }}
                               onClick={() => handleTerminateSubscription(sub.id)}
                             >
                               Mark as Terminated
                             </button>
                           )}
-                        </td>
-                      )}
+                          <button className="icon-btn-ghost" onClick={() => setOpenMenuId(openMenuId === sub.id ? null : sub.id)}><MoreVertical size={16} /></button>
+                          {openMenuId === sub.id && (
+                            <div className="actions-dropdown">
+                              <button onClick={() => { setSelectedSubForDetails(sub); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}>
+                                <Eye size={14} /> View Details
+                              </button>
+                              <button onClick={() => { setViewInvoicesForSub(sub); setOpenMenuId(null); }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', textAlign: 'left' }}>
+                                <ClipboardList size={14} /> View Invoice Details
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -246,19 +261,10 @@ export const SubscriptionsPage: React.FC = () => {
         )}
       </div>
 
-      {/* SUBX COMMENTED MODULES: Renewals Modal
-      {selectedRenewal && (
-        <RenewalDetailModal
-          renewal={selectedRenewal}
-          onClose={() => setSelectedRenewal(null)}
-          onTerminate={(id) => {
-            setRenewals(prev => prev.map(r => r.id === id ? { ...r, status: 'Expired', daysLeft: -999 } : r));
-            addToast(`Pemo card removed and subscription ${id} marked as Terminated successfully!`, 'success');
-            setSelectedRenewal(null);
-          }}
-        />
-      )}
-      */}
+      {/* SUBX COMMENTED MODULES: Renewals Modal */}
+
+      {selectedSubForDetails && <InvoiceDetailsModal subscription={selectedSubForDetails} onClose={() => setSelectedSubForDetails(null)} />}
+      {viewInvoicesForSub && <ReqInvoicesModal reqId={viewInvoicesForSub.reqId || '—'} toolName={viewInvoicesForSub.toolName} onClose={() => setViewInvoicesForSub(null)} />}
     </div>
   );
 };

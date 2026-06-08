@@ -1,0 +1,290 @@
+/* Invoice Details Modal */
+.invoice-details-modal {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 720px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: idmSlideUp 0.25s ease;
+}
+
+@keyframes idmSlideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Header */
+.idm-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #FFFFFF;
+  z-index: 1;
+  border-radius: 16px 16px 0 0;
+}
+
+.idm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.idm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.idm-header h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.idm-sub-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9CA3AF;
+  display: block;
+}
+
+.idm-close-btn {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.idm-close-btn:hover {
+  color: #374151;
+}
+
+/* Body */
+.idm-body {
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Summary Grid */
+.idm-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: #F9FAFB;
+  border: 1px solid #F3F4F6;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.idm-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.idm-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9CA3AF;
+}
+
+.idm-value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.idm-cost {
+  color: var(--primary-color, #E94C17);
+  font-weight: 700;
+}
+
+/* Table Section */
+.idm-table-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.idm-section-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.idm-table-wrapper {
+  border: 1px solid #F3F4F6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.idm-table-wrapper .data-table tbody tr {
+  cursor: default;
+}
+
+/* Invoice-specific status pill colors */
+.status-pill.validated {
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.status-pill.uploaded {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+
+.status-pill.pending {
+  background: #FFFBEB;
+  color: #B45309;
+  border-color: #FDE68A;
+}
+
+/* Empty State */
+.idm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  background: #F9FAFB;
+  border: 2px dashed #E5E7EB;
+  border-radius: 12px;
+}
+
+.idm-empty-state p {
+  font-size: 0.875rem;
+  color: #9CA3AF;
+  margin: 0;
+  text-align: center;
+}
+
+/* Responsive: 2 columns on mobile */
+@media (max-width: 600px) {
+  .idm-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .idm-header {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .idm-body {
+    padding: 1.25rem;
+  }
+
+  .invoice-details-modal {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+
+  .req-invoices-wide {
+    max-width: 95vw;
+  }
+}
+
+/* Wider modal for Req Invoices */
+.req-invoices-wide {
+  max-width: 900px;
+}
+
+.req-invoices-wide .idm-table-wrapper .data-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.req-invoices-wide .idm-table-wrapper .data-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+/* Invoice Preview Panel inside modal */
+.req-invoice-preview-panel {
+  border: 1px solid #F3F4F6;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: idmSlideUp 0.2s ease;
+}
+
+.req-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.req-preview-header h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.req-preview-body {
+  padding: 1.5rem;
+}
+
+.req-preview-body .invoice-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0;
+}
+
+.req-preview-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.req-preview-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.req-preview-meta label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9CA3AF;
+}
+
+.req-preview-meta strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+

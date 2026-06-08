@@ -193,7 +193,7 @@
   color: #6B7280;
 }
 .bu-fullform-body .upload-dropzone:hover,
-.bu-fullform-body .upload-dropzone.dragging { border-color: #E94C17; background: #FFF7F5; }
+.bu-fullform-body .upload-dropzone.dragging { border-color: #D1D5DB; background: #F3F4F6; }
 .bu-fullform-body .upload-dropzone p { margin: 0.5rem 0 0.25rem; font-size: 0.875rem; }
 .bu-fullform-body .upload-dropzone span { font-size: 0.75rem; color: #9CA3AF; }
 .bu-fullform-body .upload-icon { color: #E94C17; margin: 0 auto; }

@@ -168,6 +168,7 @@ export const DashboardPage: React.FC = () => {
           <ExpiringSoon />
         </div>
       )}
+
     </div>
   );
 };

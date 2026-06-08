@@ -1,0 +1,49 @@
+/* ─── Upload Invoice Modal ────────────────────────────────────────────────── */
+
+.upload-invoice-modal {
+  max-width: 640px;
+}
+
+/* Select wrapper for custom chevron */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  width: 100%;
+  appearance: none;
+  padding-right: 2.25rem;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+  pointer-events: none;
+}
+
+/* Auto-fill notice badge */
+.autofill-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #FFF7ED;
+  border: 1px solid #FDBA74;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #92400E;
+}
+
+.autofill-notice svg {
+  color: #E94C17;
+  flex-shrink: 0;
+}
+
+.autofill-notice strong {
+  color: #E94C17;
+  font-weight: 600;
+}

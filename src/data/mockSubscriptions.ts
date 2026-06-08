@@ -1,5 +1,6 @@
 export interface Subscription {
   id: string;
+  reqId: string;
   toolName: string;
   owner: string;
   team: string;
@@ -26,6 +27,7 @@ export interface Renewal {
 export const mockSubscriptions: Subscription[] = [
   {
     id: 'SUB-001',
+    reqId: 'SUB-REQ-0001',
     toolName: 'Figma Organization',
     owner: 'Sarah Al-Maktoum',
     team: 'Experience Design',
@@ -38,6 +40,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-002',
+    reqId: 'SUB-REQ-0003',
     toolName: 'Slack Enterprise Grid',
     owner: 'Tariq Al-Mansoor',
     team: 'DDAIS Level',
@@ -50,6 +53,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-003',
+    reqId: '',
     toolName: 'Zoom Workplace',
     owner: 'Amira Fakhoury',
     team: 'DDAIS Level',
@@ -62,6 +66,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-004',
+    reqId: 'SUB-REQ-0002',
     toolName: 'GitHub Copilot',
     owner: 'Ravi Krishnan',
     team: 'AI Tech & Delivery',
@@ -74,6 +79,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-005',
+    reqId: 'SUB-REQ-0005',
     toolName: 'Notion Team',
     owner: 'Ahmed El-Sayed',
     team: 'Product Management',
@@ -86,6 +92,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-006',
+    reqId: '',
     toolName: 'Lucidchart Team',
     owner: 'Fatima Zayed',
     team: 'Experience Design',
@@ -98,6 +105,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-007',
+    reqId: '',
     toolName: 'Typeform Professional',
     owner: 'Tariq Al-Mansoor',
     team: 'DDAIS Level',
@@ -110,6 +118,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-008',
+    reqId: '',
     toolName: 'Notion Team',
     owner: 'Priya Sharma',
     team: 'Product Management',
@@ -122,6 +131,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-009',
+    reqId: '',
     toolName: 'Figma Professional',
     owner: 'Priya Sharma',
     team: 'Product Management',
@@ -134,6 +144,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-010',
+    reqId: '',
     toolName: 'Loom Enterprise',
     owner: 'Priya Sharma',
     team: 'Product Management',
@@ -146,6 +157,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-011',
+    reqId: '',
     toolName: 'Miro Business',
     owner: 'Priya Sharma',
     team: 'Product Management',
@@ -158,6 +170,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: 'SUB-012',
+    reqId: '',
     toolName: 'Zoom Workplace',
     owner: 'Priya Sharma',
     team: 'Product Management',

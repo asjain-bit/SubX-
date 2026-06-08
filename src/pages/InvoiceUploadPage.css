@@ -15,8 +15,8 @@
 
 .upload-dropzone:hover,
 .upload-dropzone.dragging {
-  border-color: var(--primary-color, #E94C17);
-  background-color: #FFF7ED;
+  border-color: #D1D5DB;
+  background-color: #F3F4F6;
 }
 
 .upload-icon {
@@ -26,7 +26,7 @@
 
 .upload-dropzone:hover .upload-icon,
 .upload-dropzone.dragging .upload-icon {
-  color: var(--primary-color, #E94C17);
+  color: #6B7280;
 }
 
 .upload-dropzone p {
